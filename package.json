@@ -1,0 +1,22 @@
+{
+  "name": "horarios-funchal-tempo-real",
+  "version": "1.0.0",
+  "description": "Horários do Funchal em Tempo Real - App Android",
+  "private": true,
+  "scripts": {
+    "build": "echo 'Static web app ready'",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "assets": "npx @capacitor/assets generate --android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/geolocation": "^6.0.1",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}

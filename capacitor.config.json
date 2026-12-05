@@ -1,0 +1,19 @@
+{
+  "appId": "pt.funchal.horarios.temporeal",
+  "appName": "Horários do Funchal",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#FBB900"
+    }
+  }
+}
