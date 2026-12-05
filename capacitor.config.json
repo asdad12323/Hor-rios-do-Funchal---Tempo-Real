@@ -1,0 +1,8 @@
+{
+  "appId": "pt.funchal.temporeal",
+  "appName": "Funchal em Tempo Real",
+  "webDir": "www",
+  "backgroundColor": "#FBB900",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false }
+}
