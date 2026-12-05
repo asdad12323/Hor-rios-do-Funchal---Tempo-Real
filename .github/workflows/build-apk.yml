@@ -1,0 +1,54 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    name: Gerar APK Android
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Descarregar código do repositório
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3. Configurar Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 4. Instalar dependências do Capacitor
+        run: npm install
+
+      - name: 5. Criar projeto Android e gerar ícones da app
+        run: |
+          npx cap add android
+          npx @capacitor/assets generate --android --iconBackgroundColor '#FBB900' --splashBackgroundColor '#FBB900'
+
+      - name: 6. Configurar permissões de GPS e Internet no AndroidManifest.xml
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's|<application|    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />\n\n    <application android:usesCleartextTraffic="true"|' "$MANIFEST"
+
+      - name: 7. Sincronizar ficheiros web com Android
+        run: npx cap sync android
+
+      - name: 8. Compilar APK (Debug)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: 9. Publicar APK nos Artifacts do GitHub
+        uses: actions/upload-artifact@v4
+        with:
+          name: Horarios-do-Funchal-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
